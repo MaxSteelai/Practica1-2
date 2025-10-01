@@ -1,0 +1,75 @@
+<!-- ========== 6. FORMULARIO DE BIBLIOTECA ========== -->
+<!-- src/main/resources/templates/bibliotecas/formulario.html -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${biblioteca.idBiblioteca != null ? 'Editar Biblioteca' : 'Nueva Biblioteca'}, ~{::main})}">
+<!-- AdminLTE CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<main>
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card card-primary">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-book"></i>
+                        <span th:text="${biblioteca.idBiblioteca != null ? 'Editar Biblioteca' : 'Nueva Biblioteca'}"></span>
+                    </h3>
+                </div>
+
+                <form th:action="@{/bibliotecas/guardar}" th:object="${biblioteca}" method="post">
+                    <div class="card-body">
+                        <!-- ID oculto para edición -->
+                        <input type="hidden" th:field="*{idBiblioteca}" />
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre de la Biblioteca</label>
+                            <input type="text" class="form-control" id="nombre"
+                                   th:field="*{nombre}" placeholder="Ingrese el nombre de la biblioteca" required>
+                            <small class="form-text text-muted">Ejemplo: Biblioteca Central, Biblioteca Municipal, etc.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ubicacion">Ubicacion</label>
+                            <input type="text" class="form-control" id="ubicacion"
+                                   th:field="*{ubicacion}" placeholder="Ingrese la ubicacion">
+                            <small class="form-text text-muted">Direccion completa o referencia de la ubicacion</small>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            <span th:text="${biblioteca.idBiblioteca != null ? 'Actualizar' : 'Guardar'}"></span>
+                        </button>
+                        <a href="http://localhost:65245/PracticaI&II/main/resources/templates/bibliotecas/listado.html?_ijt=3nph8vrkonb5528ss8ehjepo4t&_ij_reload=RELOAD_ON_SAVE" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</html>    </div>
+</div>
+</div>
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid" th:replace="${content}">
+        <!-- Contenido dinámico -->
+    </div>
+</section>
+</div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE App -->
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+</body>
+</html>
